@@ -53,7 +53,7 @@
   </form>
   <div class="nav-r">
     <a href="{{ route('favorites.index') }}" class="favlink" aria-label="Mes favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"></path></svg><b class="cnt">{{ $favCount ? '('.$favCount.')' : '' }}</b></a>
-    <a href="{{ route('cart.index') }}" class="cartlink" aria-label="Panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 12.1a2 2 0 0 0 2 1.7h8.8a2 2 0 0 0 2-1.6L21 8H6"></path><path d="M9 21h.01M18 21h.01"></path></svg><b class="cnt">{{ $cartCount }}</b></a>
+    <a href="{{ route('cart.index') }}" class="cartlink" aria-label="Panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 12.1a2 2 0 0 0 2 1.7h8.8a2 2 0 0 0 2-1.6L21 8H6"></path><path d="M9 21h.01M18 21h.01"></path></svg><span class="cart-label">Panier</span><b class="cnt">{{ $cartCount }}</b></a>
     <span class="acc">
     @auth
       @if(auth()->user()->isAdmin())<a href="{{ route('admin.dashboard') }}">Administration</a>@else<a href="{{ route('my.orders') }}">Mes commandes</a>@endif

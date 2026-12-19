@@ -477,3 +477,16 @@ a.stat{display:block}
   nav .logo-t { font-size: 14px; }
   nav .nav-r { gap: 8px; }
 }
+
+
+/* ===== Ajustements navbar : libelle panier desktop et icones fines mobile ===== */
+nav .cartlink { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+nav .cart-label { display:inline; font-size:14px; font-weight:500; color:var(--ink); }
+nav .cartlink svg, nav .favlink svg { width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:1.45; stroke-linecap:round; stroke-linejoin:round; }
+@media (max-width:600px) {
+  nav .menu-b::before { font-size:27px; font-weight:300; color:var(--deep); }
+  nav .search button svg, nav .favlink svg, nav .cartlink svg { width:25px; height:25px; stroke-width:1.25; }
+  nav .nav-r .favlink, nav .nav-r .cartlink { color:var(--deep); }
+  nav .cart-label { display:none; }
+  nav .nav-r .cnt { background:var(--rose); color:#fff; }
+}
