@@ -1,5 +1,4 @@
-:root{--bg:#fff7f8;--surface:#fdeaee;--card:#f7d3db;--rose:#d9627c;--deep:#8f2d47;--ink:#3a1722;--muted:#8a6370;--line:#f1cdd5;--footer:#3a1722;--on-footer:#f9dfe5}
-@media (prefers-color-scheme:dark){:root{--bg:#1d0e13;--surface:#2b161d;--card:#44212c;--rose:#ee7f98;--deep:#f5a9bb;--ink:#fbe6eb;--muted:#c79aa7;--line:#4a2833;--footer:#12080b}}
+:root{color-scheme:light;--bg:#fff7f8;--surface:#fdeaee;--card:#f7d3db;--rose:#d9627c;--deep:#8f2d47;--ink:#3a1722;--muted:#8a6370;--line:#f1cdd5;--footer:#3a1722;--on-footer:#f9dfe5}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5}
 h1,h2,.logo{font-family:'Playfair Display',Georgia,serif;font-weight:500}
