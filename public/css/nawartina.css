@@ -422,3 +422,58 @@ a.stat{display:block}
     height: 38px;
   }
 }
+
+
+/* ===== Barre de navigation mobile inspiree de la reference ===== */
+@media (max-width: 600px) {
+  .announce {
+    background: #242424; color: #fff; white-space: nowrap; overflow: hidden;
+    padding: 9px 0; font-size: 13px; line-height: 1.4;
+  }
+  .announce span { display: inline-block; min-width: max-content; animation: naw-marquee 22s linear infinite; }
+  @keyframes naw-marquee { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+  nav {
+    position: sticky; top: 0; z-index: 50; width: 100%; max-width: none;
+    min-height: 76px; padding: 10px 14px; gap: 12px; flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: space-between;
+    background: #fff; color: #242424; border-bottom: 1px solid #eee;
+  }
+  nav .menu-b { order: 1; display: inline-flex; flex: 0 0 42px; width: 42px; height: 42px;
+    padding: 0; border: 0; border-radius: 0; background: transparent; color: #222;
+    font-size: 0; justify-content: center; }
+  nav .menu-b::before { content: "☰"; font-size: 31px; line-height: 1; font-weight: 300; }
+  nav .search { order: 2; flex: 0 0 38px; width: 38px; max-width: 38px; height: 42px;
+    margin: 0; padding: 0; border: 0; justify-content: center; }
+  nav .search input { display: none; }
+  nav .search button { width: 38px; height: 42px; padding: 7px; border: 0; color: #222; }
+  nav .search button svg, nav .favlink svg, nav .cartlink svg {
+    display: block; width: 30px; height: 30px; fill: none; stroke: currentColor;
+    stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  }
+  nav .logo { order: 3; flex: 1 1 auto; min-width: 0; justify-content: center;
+    gap: 5px; text-align: center; font-size: 17px; white-space: nowrap; }
+  nav .logo-img { width: 42px; height: 42px; object-fit: contain; border-radius: 0; background: transparent; }
+  nav .logo-t { font-size: 17px; letter-spacing: .035em; }
+  nav .nav-r { order: 4; flex: 0 0 auto; display: flex; align-items: center; gap: 13px; margin: 0; }
+  nav .nav-r .favlink, nav .nav-r .cartlink {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    min-width: 32px; min-height: 42px; color: #222; font-size: 0;
+  }
+  nav .nav-r .favlink svg, nav .nav-r .cartlink svg { width: 31px; height: 31px; }
+  nav .nav-r .cnt {
+    position: absolute; top: 0; right: -7px; display: flex; align-items: center; justify-content: center;
+    min-width: 18px; height: 18px; padding: 0 4px; border-radius: 20px;
+    background: #222; color: #fff; font: 600 10px/1 'DM Sans', sans-serif;
+  }
+  nav .nav-r .acc { display: none; }
+  nav ul.mainmenu { order: 5; flex: 0 0 100%; width: 100%; margin: 0; padding: 8px 12px;
+    background: #fff; border: 1px solid #eee; border-radius: 0 0 10px 10px;
+    box-shadow: 0 8px 18px rgba(0,0,0,.08); }
+  nav .menu-t:checked ~ ul.mainmenu { display: flex; }
+}
+@media (max-width: 380px) {
+  nav { gap: 7px; padding-left: 9px; padding-right: 9px; }
+  nav .logo-img { width: 34px; height: 34px; }
+  nav .logo-t { font-size: 14px; }
+  nav .nav-r { gap: 8px; }
+}

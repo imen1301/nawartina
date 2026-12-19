@@ -9,7 +9,7 @@ class Media {
 
     public static function url(?string $path): ?string {
         if (!$path) return null;
-        if (self::disk() === 'public') return asset('storage/' . $path);
+        if (self::disk() === 'public') return secure_asset('storage/' . ltrim($path, '/')); 
         return Storage::disk(self::disk())->url($path);
     }
 

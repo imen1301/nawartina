@@ -1,24 +1,29 @@
 # ==========================================
-# ETAPE 1 : COMPILATION CSS ET JAVASCRIPT
+# ETAPE 1 : Compilation CSS et JavaScript
 # ==========================================
 FROM node:22 AS frontend
 
 WORKDIR /app
 
+# Copier les fichiers npm
 COPY package.json ./
 
+# Installer les dépendances
 RUN npm install
 
+# Copier le projet
 COPY . .
 
+# Compiler les fichiers Vite
 RUN npm run build
 
 
 # ==========================================
-# ETAPE 2 : APPLICATION LARAVEL
+# ETAPE 2 : Application Laravel avec PHP
 # ==========================================
 FROM php:8.4-apache
 
+# Installation des dépendances système
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev \
     libzip-dev \
@@ -56,12 +61,16 @@ RUN sed -ri \
 
 
 # ==========================================
-# COMPOSER
+# INSTALLATION COMPOSER
 # ==========================================
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
+
+# ==========================================
+# INSTALLATION DES DEPENDANCES LARAVEL
+# ==========================================
 COPY composer.json composer.lock ./
 
 RUN composer install \
@@ -73,38 +82,35 @@ RUN composer install \
 
 
 # ==========================================
-# COPIE DU PROJET
+# COPIE DU PROJET LARAVEL
 # ==========================================
 COPY . .
 
-
-# ==========================================
-# CORRECTION STORAGE SANS PERDRE LES IMAGES
-# ==========================================
+# Préparer le lien public/storage sans perdre les images déjà présentes.
+# Si public/storage est un vrai dossier, copier son contenu dans storage/app/public
+# avant de le remplacer par le lien symbolique Laravel.
 RUN mkdir -p storage/app/public \
     && if [ -d public/storage ] && [ ! -L public/storage ]; then \
-        cp -a public/storage/. storage/app/public/ \
-        && rm -rf public/storage; \
-    fi \
+         cp -a public/storage/. storage/app/public/ \
+         && rm -rf public/storage; \
+       fi \
     && ln -sfn ../storage/app/public public/storage
 
-
 # ==========================================
-# VERIFICATION LOGO ET CSS
+# VERIFICATION ET PERMISSIONS DES ASSETS STATIQUES
 # ==========================================
 RUN test -s public/css/nawartina.css \
     && test -s public/images/nawartina-logo.jpeg \
     && chmod 644 public/css/nawartina.css public/images/nawartina-logo.jpeg
 
-
 # ==========================================
-# FICHIERS VITE
+# COPIE DES FICHIERS VITE
 # ==========================================
 COPY --from=frontend /app/public/build ./public/build
 
 
 # ==========================================
-# OPTIMISATION LARAVEL
+# OPTIMISATION LARAVEL ET PERMISSIONS
 # ==========================================
 RUN composer dump-autoload --optimize --no-dev \
     && mkdir -p \
@@ -120,4 +126,14 @@ RUN composer dump-autoload --optimize --no-dev \
 # ==========================================
 # SCRIPT DE DEMARRAGE
 # ==========================================
-COPY docker/entrypoint.sh /usr/local/bin/entry
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+
+# ==========================================
+# PORT ET DEMARRAGE
+# ==========================================
+EXPOSE 80
+
+ENTRYPOINT ["entrypoint.sh"]
