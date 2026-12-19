@@ -36,7 +36,7 @@ puis `SHOP_DISK=s3` et les variables `AWS_*` de `.env.production.example`. Rien 
 
 ## Déploiement (Docker)
 `Dockerfile`, `docker/entrypoint.sh` (migrate + seed + cache au démarrage) et `render.yaml` sont fournis.
-Render : *New > Blueprint* sur votre dépôt GitHub, base PostgreSQL gratuite chez Neon (`DB_SSLMODE=require`), photos sur R2/S3. Vérifiez les conditions des offres gratuites à l'inscription.
+Render : *New > Blueprint* sur votre dépôt GitHub, base PostgreSQL chez Neon (`DB_SSLMODE=require`), photos sur R2/S3. Dans les variables d'environnement Render, renseignez `APP_URL` avec l'URL publique complète en HTTPS (par exemple `https://votre-boutique.onrender.com`) ainsi que les variables PostgreSQL et S3. Le CSS de la boutique est servi depuis `public/css/nawartina.css` en HTTPS ; le Dockerfile vérifie sa présence pendant la construction de l'image. Vérifiez les conditions des offres gratuites à l'inscription.
 
 ## Sauvegardes
 ```bash

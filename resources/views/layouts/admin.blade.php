@@ -6,7 +6,9 @@ $logoExists = false;
 if ($logoPath) {
     try { $logoExists = \Illuminate\Support\Facades\Storage::disk($logoDisk)->exists($logoPath); } catch (\Throwable $e) { $logoExists = false; }
 }
-$defaultLogo = asset('images/nawartina-logo.jpeg');
+$defaultLogo = secure_asset('images/nawartina-logo.jpeg');
+$cssFile = public_path('css/nawartina.css');
+$cssVersion = is_file($cssFile) ? (string) filemtime($cssFile) : '1';
 $logo = $logoExists ? \App\Support\Media::url($logoPath) : $defaultLogo;
 @endphp
 <!DOCTYPE html>
@@ -18,7 +20,7 @@ $logo = $logoExists ? \App\Support\Media::url($logoPath) : $defaultLogo;
 <title>@yield('title', 'Administration') · {{ $brand['brand_name'] }}</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="{{ $logo }}">
-<link rel="stylesheet" href="{{ asset('css/nawartina.css') }}?v={{ filemtime(public_path('css/nawartina.css')) }}">
+<link rel="stylesheet" href="{{ secure_asset('css/nawartina.css') }}?v={{ $cssVersion }}">
 </head>
 <body>
 <div class="admin">

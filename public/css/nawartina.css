@@ -185,7 +185,7 @@ textarea{resize:vertical}
   .cart-t tr:first-child{display:none}
   .cart-t tr{display:grid;grid-template-columns:72px 1fr 32px;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
   .cart-t td{border:0;padding:0}
-  .cart-t .c-img{grid-column:1;grid-row:1/5}.cart-t .thumb{width:72px;height:72px}
+  .cart-t .c-img{grid-column:2;grid-row:1/5}.cart-t .thumb{width:72px;height:72px}
   .cart-t .c-name{grid-column:2;font-weight:500}
   .cart-t td:nth-child(3){grid-column:2;color:var(--muted);font-size:13px}
   .cart-t .c-qty{grid-column:2}
