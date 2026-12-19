@@ -19,10 +19,6 @@ nav ul{display:flex;gap:24px;list-style:none;padding:0;font-size:14px;flex-wrap:
 .small{font-size:12px;color:var(--muted)}
 .hero-img{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:200px 200px 16px 16px;background:linear-gradient(160deg,#f6c4cf,#d9627c 70%,#8f2d47);display:grid;place-items:center;color:#fff3f5;font-family:'Playfair Display',serif;font-size:28px;text-align:center;padding:24px}
 .perks{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap;font-size:13px}.perks b{display:block;font-weight:600}
-.cats{display:flex;justify-content:space-between;gap:12px;background:var(--surface);border-radius:16px;padding:20px 24px;overflow-x:auto;margin:24px auto;max-width:1132px}
-.cat{text-align:center;font-size:13px;min-width:72px}
-.cat i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--card);font:500 24px 'Playfair Display',serif;margin:0 auto 8px}
-.cat.sale i{background:var(--deep);color:#fff;font:600 13px 'DM Sans',sans-serif}
 .head{display:flex;justify-content:space-between;align-items:end;margin:56px 0 20px}
 h2{font-size:30px;line-height:1.15}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -107,7 +103,6 @@ nav{padding:14px 16px}.logo{font-size:18px}
 .nav-r{gap:10px;font-size:13px}
 .hero{padding-top:8px}.hero p{max-width:none}
 .perks{gap:16px;margin-top:28px}
-.cats{margin:16px;gap:8px;padding:16px;max-width:none}
 .head{margin:36px 0 16px;gap:12px}h2{font-size:24px}
 .grid4{gap:10px}.col{padding:12px;font-size:12px}.col b{font-size:14px}
 .promo{padding:22px;min-height:0}
@@ -167,9 +162,6 @@ textarea{resize:vertical}
   .hero h1{margin:8px 0 12px}
   .hero>div:first-child>.btn{width:100%;justify-content:center}
   .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;font-size:11.5px;line-height:1.35}
-  .cats{justify-content:flex-start;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .cats::-webkit-scrollbar{display:none}
-  .cat{scroll-snap-align:start;flex:0 0 auto;min-width:76px}
   .promos{grid-template-columns:1fr}
   .promo .btn{width:100%;justify-content:center}
   .p b{font-size:14px;margin-bottom:2px}.p .price{font-size:15px}
@@ -396,96 +388,121 @@ a.stat{display:block}
   }
 }
 
-@media (max-width: 420px) {
-  nav {
-    padding-left: 12px;
-    padding-right: 12px;
-    gap: 8px;
-  }
-  nav .nav-r {
-    gap: 8px;
-    font-size: 12px;
-  }
-  nav .menu-b {
-    width: 42px;
-    height: 42px;
-    flex-basis: 42px;
-  }
-  nav .logo-t {
-    display: inline;
-    font-size: 15px;
-    letter-spacing: .06em;
-  }
-  nav .logo-img {
-    width: 38px;
-    height: 38px;
-  }
-}
 
 
-/* ===== Barre de navigation mobile inspiree de la reference ===== */
+
+/* ===== Navigation mobile : compacte, fine et fidele a la palette rose ===== */
 @media (max-width: 600px) {
   .announce {
-    background: #242424; color: #fff; white-space: nowrap; overflow: hidden;
-    padding: 9px 0; font-size: 13px; line-height: 1.4;
+    background: var(--footer);
+    color: var(--on-footer);
+    text-align: center;
+    white-space: normal;
+    overflow: visible;
+    padding: 8px 16px;
+    font-size: 13px;
+    line-height: 1.5;
   }
-  .announce span { display: inline-block; min-width: max-content; animation: naw-marquee 22s linear infinite; }
-  @keyframes naw-marquee { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+  .announce span {
+    display: inline;
+    min-width: 0;
+    animation: none;
+  }
   nav {
-    position: sticky; top: 0; z-index: 50; width: 100%; max-width: none;
-    min-height: 76px; padding: 10px 14px; gap: 12px; flex-wrap: wrap;
-    display: flex; align-items: center; justify-content: space-between;
-    background: #fff; color: #242424; border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    max-width: none;
+    min-height: 68px;
+    padding: 8px 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
   }
-  nav .menu-b { order: 1; display: inline-flex; flex: 0 0 42px; width: 42px; height: 42px;
-    padding: 0; border: 0; border-radius: 0; background: transparent; color: #222;
-    font-size: 0; justify-content: center; }
-  nav .menu-b::before { content: "☰"; font-size: 31px; line-height: 1; font-weight: 300; }
-  nav .search { order: 2; flex: 0 0 38px; width: 38px; max-width: 38px; height: 42px;
-    margin: 0; padding: 0; border: 0; justify-content: center; }
+  nav .menu-b {
+    order: 1; display: inline-flex; flex: 0 0 36px; width: 36px; height: 40px;
+    padding: 0; border: 0; border-radius: 0; background: transparent;
+    color: var(--deep); font-size: 0; justify-content: center;
+  }
+  nav .menu-b::before {
+    content: "☰"; font-size: 24px; line-height: 1; font-weight: 300;
+  }
+  nav .search {
+    order: 2; flex: 0 0 34px; width: 34px; max-width: 34px; height: 40px;
+    margin: 0; padding: 0; border: 0; justify-content: center;
+  }
   nav .search input { display: none; }
-  nav .search button { width: 38px; height: 42px; padding: 7px; border: 0; color: #222; }
-  nav .search button svg, nav .favlink svg, nav .cartlink svg {
-    display: block; width: 30px; height: 30px; fill: none; stroke: currentColor;
-    stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  nav .search button {
+    width: 34px; height: 40px; padding: 6px; border: 0;
+    background: transparent; color: var(--deep);
   }
-  nav .logo { order: 3; flex: 1 1 auto; min-width: 0; justify-content: center;
-    gap: 5px; text-align: center; font-size: 17px; white-space: nowrap; }
-  nav .logo-img { width: 42px; height: 42px; object-fit: contain; border-radius: 0; background: transparent; }
-  nav .logo-t { font-size: 17px; letter-spacing: .035em; }
-  nav .nav-r { order: 4; flex: 0 0 auto; display: flex; align-items: center; gap: 13px; margin: 0; }
-  nav .nav-r .favlink, nav .nav-r .cartlink {
-    position: relative; display: inline-flex; align-items: center; justify-content: center;
-    min-width: 32px; min-height: 42px; color: #222; font-size: 0;
+  nav .search button svg,
+  nav .favlink svg,
+  nav .cartlink svg {
+    display: block; width: 23px; height: 23px; fill: none;
+    stroke: currentColor; stroke-width: 1.15;
+    stroke-linecap: round; stroke-linejoin: round;
   }
-  nav .nav-r .favlink svg, nav .nav-r .cartlink svg { width: 31px; height: 31px; }
+  nav .logo {
+    order: 3; flex: 1 1 auto; min-width: 0; justify-content: center;
+    gap: 4px; text-align: center; font-size: 15px; white-space: nowrap;
+  }
+  nav .logo-img {
+    width: 36px; height: 36px; object-fit: contain;
+    border-radius: 0; background: transparent;
+  }
+  nav .logo-t { font-size: 15px; letter-spacing: .025em; }
+  nav .nav-r {
+    order: 4; flex: 0 0 auto; display: flex;
+    align-items: center; gap: 9px; margin: 0;
+  }
+  nav .nav-r .favlink,
+  nav .nav-r .cartlink {
+    position: relative; display: inline-flex; align-items: center;
+    justify-content: center; min-width: 28px; min-height: 40px;
+    color: var(--deep); font-size: 0;
+  }
+  nav .nav-r .favlink svg,
+  nav .nav-r .cartlink svg { width: 23px; height: 23px; }
   nav .nav-r .cnt {
-    position: absolute; top: 0; right: -7px; display: flex; align-items: center; justify-content: center;
-    min-width: 18px; height: 18px; padding: 0 4px; border-radius: 20px;
-    background: #222; color: #fff; font: 600 10px/1 'DM Sans', sans-serif;
+    position: absolute; top: 0; right: -6px; display: flex;
+    align-items: center; justify-content: center; min-width: 17px;
+    height: 17px; padding: 0 4px; border-radius: 20px;
+    background: var(--rose); color: #fff;
+    font: 600 10px/1 'DM Sans', sans-serif;
   }
   nav .nav-r .acc { display: none; }
-  nav ul.mainmenu { order: 5; flex: 0 0 100%; width: 100%; margin: 0; padding: 8px 12px;
-    background: #fff; border: 1px solid #eee; border-radius: 0 0 10px 10px;
-    box-shadow: 0 8px 18px rgba(0,0,0,.08); }
+  nav ul.mainmenu {
+    order: 5; flex: 0 0 100%; width: 100%; margin: 0; padding: 8px 12px;
+    flex-direction: column; flex-wrap: nowrap; align-items: stretch;
+    max-height: calc(100dvh - 100px); overflow-y: auto;
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 0 0 10px 10px;
+    box-shadow: 0 8px 18px rgba(58, 23, 34, .08);
+  }
   nav .menu-t:checked ~ ul.mainmenu { display: flex; }
+  nav ul.mainmenu li a.on { background: var(--card); color: var(--deep); }
+  nav .cart-label { display: none; }
 }
 @media (max-width: 380px) {
-  nav { gap: 7px; padding-left: 9px; padding-right: 9px; }
-  nav .logo-img { width: 34px; height: 34px; }
-  nav .logo-t { font-size: 14px; }
-  nav .nav-r { gap: 8px; }
+  nav { gap: 6px; padding-left: 8px; padding-right: 8px; }
+  nav .logo-img { width: 32px; height: 32px; }
+  nav .logo-t { font-size: 13px; }
+  nav .nav-r { gap: 7px; }
 }
 
-
-/* ===== Ajustements navbar : libelle panier desktop et icones fines mobile ===== */
-nav .cartlink { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
-nav .cart-label { display:inline; font-size:14px; font-weight:500; color:var(--ink); }
-nav .cartlink svg, nav .favlink svg { width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:1.45; stroke-linecap:round; stroke-linejoin:round; }
-@media (max-width:600px) {
-  nav .menu-b::before { font-size:27px; font-weight:300; color:var(--deep); }
-  nav .search button svg, nav .favlink svg, nav .cartlink svg { width:25px; height:25px; stroke-width:1.25; }
-  nav .nav-r .favlink, nav .nav-r .cartlink { color:var(--deep); }
-  nav .cart-label { display:none; }
-  nav .nav-r .cnt { background:var(--rose); color:#fff; }
+/* Panier : libelle visible sur ordinateur, icone seule sur mobile. */
+nav .cartlink { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+nav .cart-label { display: inline; font-size: 14px; font-weight: 500; color: var(--ink); }
+nav .cartlink svg,
+nav .favlink svg {
+  width: 25px; height: 25px; fill: none; stroke: currentColor;
+  stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round;
 }
+@media (max-width: 600px) { nav .cart-label { display: none; } }

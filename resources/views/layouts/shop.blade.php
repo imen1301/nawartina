@@ -9,7 +9,7 @@
   if ($logoPath) {
       try { $logoExists = \Illuminate\Support\Facades\Storage::disk($logoDisk)->exists($logoPath); } catch (\Throwable $e) { $logoExists = false; }
   }
-  $defaultLogo = secure_asset('images/nawartina-logo.jpeg');
+  $defaultLogo = asset('images/nawartina-logo.jpeg');
   $logo = $logoExists ? \App\Support\Media::url($logoPath) : $defaultLogo;
   $shareImg = $set['share_image'] ? \App\Support\Media::url($set['share_image']) : $logo;
   $cartCount = \App\Support\Cart::count();
@@ -40,7 +40,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ $logo }}">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ secure_asset('css/nawartina.css') }}?v={{ filemtime(public_path('css/nawartina.css')) }}">
+<link rel="stylesheet" href="{{ asset('css/nawartina.css') }}?v={{ filemtime(public_path('css/nawartina.css')) }}">
 @stack('head')
 </head>
 <body>
@@ -71,7 +71,6 @@
     @foreach($navCats as $c)<li><a href="{{ route('shop.category', $c) }}" @class(['on' => request()->is('categorie/'.$c->slug)])>{{ $c->name }}</a></li>@endforeach
     <li><a href="{{ route('shop.products', ['promo' => 1]) }}" @class(['on' => request()->boolean('promo')])>Promotions</a></li>
     <li><a href="{{ route('shop.best') }}" @class(['on' => request()->routeIs('shop.best')])>Meilleures ventes</a></li>
-    <li><a href="{{ route('contact') }}" @class(['on' => request()->routeIs('contact')])>Contact</a></li>
     @auth
       <li class="m-only">@if(auth()->user()->isAdmin())<a href="{{ route('admin.dashboard') }}">Administration</a>@else<a href="{{ route('my.orders') }}">Mes commandes</a>@endif</li>
       <li class="m-only"><form method="POST" action="{{ route('logout') }}">@csrf<button class="linkbtn">Déconnexion</button></form></li>
@@ -79,6 +78,7 @@
       <li class="m-only"><a href="{{ route('login') }}">Connexion</a></li>
       <li class="m-only"><a href="{{ route('register') }}">Créer un compte</a></li>
     @endauth
+    <li><a href="{{ route('contact') }}" @class(['on' => request()->routeIs('contact')])>Contact</a></li>
   </ul>
 </nav>
 @include('partials.flash')

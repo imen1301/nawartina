@@ -28,7 +28,7 @@
   <div class="detail">
     <div class="gallery">
       <div class="img main">
-        @if($imgs->isNotEmpty())<img id="mainimg" src="{{ $imgs->first() }}" alt="{{ $product->name }}">@else<span class="noimg"><img class="ph" src="{{ secure_asset('images/nawartina-logo.jpeg') }}" alt=""></span>@endif
+        @if($imgs->isNotEmpty())<img id="mainimg" src="{{ $imgs->first() }}" alt="{{ $product->name }}">@else<span class="noimg"><img class="ph" src="{{ asset('images/nawartina-logo.jpeg') }}" alt=""></span>@endif
         @if($stockTotal <= 0)<span class="tag out">Épuisé</span>@elseif($product->on_sale)<span class="tag">-{{ $product->discount_percent }} %</span>@endif
       </div>
       @if($imgs->count() > 1)

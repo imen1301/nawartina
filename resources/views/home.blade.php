@@ -16,13 +16,6 @@
   </div>
 </header>
 
-<div class="cats">
-  @foreach($categories as $c)
-    <a class="cat" href="{{ route('shop.category', $c) }}"><i>@if($c->image)<img src="{{ \App\Support\Media::url($c->image) }}" alt="">@else{{ mb_substr($c->name, 0, 1) }}@endif</i>{{ $c->name }}</a>
-  @endforeach
-  @if($s['sale_label'])<a class="cat sale" href="{{ route('shop.products', ['promo' => 1]) }}"><i>%</i>{{ $s['sale_label'] }}</a>@endif
-</div>
-
 <main class="wrap">
   <div class="head"><h2>{!! $nl($s['styles_title']) !!}</h2><a class="small" href="{{ route('shop.products') }}">{{ $s['styles_link'] }}</a></div>
   <div class="grid4">
