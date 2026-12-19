@@ -94,7 +94,8 @@ RUN rm -f public/storage \
 # VERIFICATION ET PERMISSIONS DES ASSETS STATIQUES
 # ==========================================
 RUN test -s public/css/nawartina.css \
-    && chmod 644 public/css/nawartina.css
+    && test -s public/images/nawartina-logo.jpeg \
+    && chmod 644 public/css/nawartina.css public/images/nawartina-logo.jpeg
 
 # ==========================================
 # COPIE DES FICHIERS VITE

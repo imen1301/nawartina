@@ -1,7 +1,16 @@
 @php
   $set = \App\Models\Setting::rendered();
   $navCats = \App\Models\Category::ordered()->get();
-  $logo = $set['logo_image'] ? \App\Support\Media::url($set['logo_image']) : asset('images/nawartina-logo.jpeg');
+  // Utiliser le logo téléversé uniquement s'il existe réellement sur le disque configuré.
+  // Si l'ancien chemin local n'existe pas sur Render, revenir au logo inclus dans public/images.
+  $logoPath = $set['logo_image'] ?? null;
+  $logoDisk = config('shop.disk', 'public');
+  $logoExists = false;
+  if ($logoPath) {
+      try { $logoExists = \Illuminate\Support\Facades\Storage::disk($logoDisk)->exists($logoPath); } catch (\Throwable $e) { $logoExists = false; }
+  }
+  $defaultLogo = asset('images/nawartina-logo.jpeg');
+  $logo = $logoExists ? \App\Support\Media::url($logoPath) : $defaultLogo;
   $shareImg = $set['share_image'] ? \App\Support\Media::url($set['share_image']) : $logo;
   $cartCount = \App\Support\Cart::count();
   $favCount = count(\App\Support\Favorites::ids());
@@ -37,7 +46,7 @@
 <body>
 @if($set['announce_show'] === '1' && $set['announce_text'])<div class="announce"><span>{{ $set['announce_text'] }}</span></div>@endif
 <nav>
-  <a class="logo" href="{{ route('shop.home') }}" aria-label="{{ $set['brand_name'] }}"><img class="logo-img" src="{{ $logo }}" alt="" width="56" height="56"><span class="logo-t">{{ $set['brand_name'] }}</span></a>
+  <a class="logo" href="{{ route('shop.home') }}" aria-label="{{ $set['brand_name'] }}"><img class="logo-img" src="{{ $logo }}" onerror="this.onerror=null;this.src='{{ $defaultLogo }}';" alt="Nawartina" width="56" height="56"><span class="logo-t">{{ $set['brand_name'] }}</span></a>
   <form class="search" method="GET" action="{{ route('shop.products') }}" role="search">
     <input type="search" name="q" value="{{ request('q') }}" placeholder="Recherche" aria-label="Recherche" maxlength="80">
     <button aria-label="Rechercher">⌕</button>
@@ -77,7 +86,7 @@
 <footer>
   <div class="wrap">
     <div>
-      <span class="logo"><img class="logo-img foot" src="{{ $logo }}" alt="" width="72" height="72"><span class="logo-t">{{ $set['brand_name'] }}</span></span>
+      <span class="logo"><img class="logo-img foot" src="{{ $logo }}" onerror="this.onerror=null;this.src='{{ $defaultLogo }}';" alt="Nawartina" width="72" height="72"><span class="logo-t">{{ $set['brand_name'] }}</span></span>
       <p style="margin-top:12px;opacity:.8">{{ $set['footer_text'] }}</p>
       <ul class="contact-l">
         @if($set['contact_phone'])<li><a href="tel:{{ preg_replace('/[^0-9+]/', '', $set['contact_phone']) }}">☎ {{ $set['contact_phone'] }}</a></li>@endif

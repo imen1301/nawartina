@@ -1,4 +1,14 @@
-@php $brand = \App\Models\Setting::content(); $logo = $brand['logo_image'] ? \App\Support\Media::url($brand['logo_image']) : asset('images/nawartina-logo.jpeg'); @endphp
+@php
+$brand = \App\Models\Setting::content();
+$logoPath = $brand['logo_image'] ?? null;
+$logoDisk = config('shop.disk', 'public');
+$logoExists = false;
+if ($logoPath) {
+    try { $logoExists = \Illuminate\Support\Facades\Storage::disk($logoDisk)->exists($logoPath); } catch (\Throwable $e) { $logoExists = false; }
+}
+$defaultLogo = asset('images/nawartina-logo.jpeg');
+$logo = $logoExists ? \App\Support\Media::url($logoPath) : $defaultLogo;
+@endphp
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -15,7 +25,7 @@
   <input type="checkbox" id="side-t" class="side-t" aria-hidden="true">
   <label for="side-t" class="side-b" aria-label="Menu">☰</label>
   <aside class="side">
-    <div class="logo" style="margin-bottom:8px"><img class="logo-img" src="{{ $logo }}" alt="" width="56" height="56"><span class="logo-t">{{ $brand['brand_name'] }}</span></div>
+    <div class="logo" style="margin-bottom:8px"><img class="logo-img" src="{{ $logo }}" onerror="this.onerror=null;this.src='{{ $defaultLogo }}';" alt="Nawartina" width="56" height="56"><span class="logo-t">{{ $brand['brand_name'] }}</span></div>
     <div class="small" style="margin-bottom:18px;color:var(--on-footer);opacity:.7">{{ auth()->user()->email }}</div>
     <a href="{{ route('admin.dashboard') }}" @class(['on' => request()->routeIs('admin.dashboard')])>Tableau de bord</a>
     <span class="side-h">Boutique</span>

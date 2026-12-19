@@ -289,3 +289,136 @@ a.stat{display:block}
   .timeline li{min-width:44%}
   .filters-bar input[type=search],.filters-bar select{width:100%;min-width:0}
 }
+
+/* ===== Navigation mobile Nawartina : menu a droite et liens organises ===== */
+@media (max-width: 900px) {
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  nav .logo {
+    order: 1;
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    text-align: left;
+    min-width: 0;
+  }
+
+  nav .nav-r {
+    order: 2;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  nav .menu-b {
+    order: 3;
+    margin-left: 2px;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  nav .search {
+    order: 4;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  nav ul.mainmenu {
+    order: 5;
+    display: none;
+    flex: 0 0 100%;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 2px 0 0;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 10px 24px rgba(58, 23, 34, .12);
+    max-height: min(65vh, 520px);
+    overflow-y: auto;
+  }
+
+  nav .menu-t:checked ~ ul.mainmenu {
+    display: flex;
+  }
+
+  nav ul.mainmenu li {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav ul.mainmenu li:last-child {
+    border-bottom: 0;
+  }
+
+  nav ul.mainmenu li a,
+  nav ul.mainmenu li .linkbtn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 8px;
+    text-align: left;
+    border: 0;
+    border-radius: 7px;
+    font-size: 14px;
+  }
+
+  nav ul.mainmenu li a.on {
+    padding-left: 12px;
+    background: var(--card);
+    color: var(--deep);
+    font-weight: 700;
+  }
+
+  nav ul.mainmenu li.m-only {
+    display: block;
+  }
+}
+
+@media (max-width: 420px) {
+  nav {
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 8px;
+  }
+  nav .nav-r {
+    gap: 8px;
+    font-size: 12px;
+  }
+  nav .menu-b {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+  nav .logo-t {
+    display: inline;
+    font-size: 15px;
+    letter-spacing: .06em;
+  }
+  nav .logo-img {
+    width: 38px;
+    height: 38px;
+  }
+}
