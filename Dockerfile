@@ -5,12 +5,16 @@ FROM node:22 AS frontend
 
 WORKDIR /app
 
-COPY package*.json ./
+# Copier les fichiers npm
+COPY package.json ./
 
-RUN npm ci
+# Installer les dépendances
+RUN npm install
 
+# Copier le projet
 COPY . .
 
+# Compiler les fichiers Vite
 RUN npm run build
 
 
@@ -44,7 +48,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 
-# Configuration Apache
+# ==========================================
+# CONFIGURATION APACHE
+# ==========================================
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
 RUN sed -ri \
@@ -54,13 +60,17 @@ RUN sed -ri \
     /etc/apache2/conf-available/*.conf
 
 
-# Installation Composer
+# ==========================================
+# INSTALLATION COMPOSER
+# ==========================================
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
 
-# Installation des dépendances Laravel
+# ==========================================
+# INSTALLATION DES DEPENDANCES LARAVEL
+# ==========================================
 COPY composer.json composer.lock ./
 
 RUN composer install \
@@ -71,15 +81,21 @@ RUN composer install \
     --no-interaction
 
 
-# Copie du projet Laravel
+# ==========================================
+# COPIE DU PROJET LARAVEL
+# ==========================================
 COPY . .
 
 
-# Copie des fichiers CSS et JS compilés par Vite
+# ==========================================
+# COPIE DES FICHIERS VITE
+# ==========================================
 COPY --from=frontend /app/public/build ./public/build
 
 
-# Optimisation et permissions
+# ==========================================
+# OPTIMISATION LARAVEL ET PERMISSIONS
+# ==========================================
 RUN composer dump-autoload --optimize --no-dev \
     && mkdir -p \
         storage/framework/cache \
@@ -91,12 +107,17 @@ RUN composer dump-autoload --optimize --no-dev \
     && chown -R www-data:www-data storage bootstrap/cache
 
 
-# Script de démarrage
+# ==========================================
+# SCRIPT DE DEMARRAGE
+# ==========================================
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
 
+# ==========================================
+# PORT ET DEMARRAGE
+# ==========================================
 EXPOSE 80
 
 ENTRYPOINT ["entrypoint.sh"]
