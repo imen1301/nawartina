@@ -86,6 +86,9 @@ RUN composer install \
 # ==========================================
 COPY . .
 
+# Corriger le lien public/storage provenant éventuellement de la machine locale
+RUN rm -f public/storage \
+    && ln -s ../storage/app/public public/storage
 
 # ==========================================
 # VERIFICATION ET PERMISSIONS DES ASSETS STATIQUES
