@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /admin
+Disallow: /panier
+Disallow: /commander
+Disallow: /merci
+Disallow: /mes-commandes
+Disallow: /connexion
+Disallow: /inscription
+Disallow: /suivi
+# Ajoutez votre adresse réelle :
+# Sitemap: https://VOTRE-DOMAINE/sitemap.xml
