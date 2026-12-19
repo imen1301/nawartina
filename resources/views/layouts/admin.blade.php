@@ -8,7 +8,7 @@
 <title>@yield('title', 'Administration') · {{ $brand['brand_name'] }}</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="{{ $logo }}">
-<link rel="stylesheet" href="{{ asset('css/nawartina.css') }}">
+<link rel="stylesheet" href="/css/nawartina.css?v={{ filemtime(public_path('css/nawartina.css')) }}">
 </head>
 <body>
 <div class="admin">

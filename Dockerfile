@@ -88,6 +88,12 @@ COPY . .
 
 
 # ==========================================
+# VERIFICATION ET PERMISSIONS DES ASSETS STATIQUES
+# ==========================================
+RUN test -s public/css/nawartina.css \
+    && chmod 644 public/css/nawartina.css
+
+# ==========================================
 # COPIE DES FICHIERS VITE
 # ==========================================
 COPY --from=frontend /app/public/build ./public/build
